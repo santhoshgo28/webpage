@@ -11,7 +11,36 @@ document.addEventListener('DOMContentLoaded', () => {
   initSkillBars();
   initRatingRing();
   initChart();
+  initCursorGlow();
 });
+
+// ===========================================================
+// CURSOR GLOW (premium ambient spotlight following pointer)
+// ===========================================================
+function initCursorGlow() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow || window.matchMedia('(pointer: coarse)').matches) {
+    if (glow) glow.style.display = 'none';
+    return;
+  }
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+
+  window.addEventListener('mousemove', (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+  });
+
+  function animate() {
+    currentX += (targetX - currentX) * 0.08;
+    currentY += (targetY - currentY) * 0.08;
+    glow.style.transform = `translate(${currentX}px, ${currentY}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
 
 // ===========================================================
 // NAV BEHAVIOR
